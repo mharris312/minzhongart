@@ -41,7 +41,7 @@ var p = [{
     w: 14,
     m: 'Oil on canvas',
     u: 'https://ik.imagekit.io/3s1ozdrxt/artworks/26-011.jpg',
-    g: ['figure'],
+    g: ['people'],
     p: '$800'
 }, {
     y: 2026,
@@ -1177,6 +1177,7 @@ $('.nav-item, .navbar-brand').on('click', function() {
 
     $('.navbar-nav').find('.active').removeClass('active');
     $(this).addClass('active');
+    $('.navbar-collapse').collapse('hide');
 });
 
 /* Install the portfolio. */
