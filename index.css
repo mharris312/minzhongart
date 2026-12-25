@@ -13,8 +13,12 @@ html, body {
 }
 
 /* Shift sections down to account for navbar */
-.carousel, #portfolio, #about {
+.carousel, #portfolio, #pricing, #about {
   padding-top: 90px;
+}
+
+#pricing + .row > .col-12 > div {
+  max-width: 100%;
 }
 
 /* Make up for the tall navbar */
