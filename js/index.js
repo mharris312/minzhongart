@@ -1185,27 +1185,48 @@ function addImages(p, group) {
     $('#portfolio-contents').empty();
     $('#carousel>.carousel-inner').empty();
 
+    var optimizeImageUrl = function(url, width) {
+        if (url.indexOf('https://ik.imagekit.io/') === 0 && url.indexOf('tr=') === -1) {
+            var sep = url.indexOf('?') === -1 ? '?' : '&';
+            return url + sep + 'tr=w-' + width + ',q-auto,f-auto';
+        }
+        return url;
+    };
+
     /* Filter pictures on selected group if any */
     $.each(p.filter(p => !group || p.g.indexOf(group) > -1), function(i, it) {
         var yearStr = (it.y ? ' (' + it.y + ')' : '');
         var line2 = (it.m ? it.m + ', ' : '') + it.h + '″×' + it.w + '″';
         var line3 = it.p ? (it.p) : '';
+        var altText = it.t + yearStr + (line2 ? ' — ' + line2 : '');
 
         /* Add the thumbnails */
+        var thumbUrl = optimizeImageUrl(it.u, 550);
         var tooltipHtml = '<i>' + it.t + '</i>' + yearStr + '<br/><small>' + line2 + (line3 ? ', ' + line3 : '') + '</small>';
         $('<a/>').addClass('col-lg-3').addClass('img-thumbnail').addClass('p-1').addClass('m-2').attr({
             'title': tooltipHtml,
             'onclick': 'setImage(' + i + ')'
         }).append($('<img/>').attr({
-            'style': 'background-image:url("' + it.u + '")'
-        })).hide().delay(50 * i).fadeIn().appendTo($('#portfolio-contents'));
+            'src': thumbUrl,
+            'alt': altText,
+            'loading': 'lazy',
+            'decoding': 'async'
+        })).appendTo($('#portfolio-contents'));
 
         /* Add the full-size image to the carousel. */
-        var largeUrl = it.u.replace(/s320/, 's800');
-        $('#carousel>.carousel-inner').append($('<div/>').addClass('carousel-item').append($('<img/>').attr({
+        var largeUrl = optimizeImageUrl(it.u.replace(/s320/, 's800'), 1200);
+        var carouselImgAttrs = {
             'src': largeUrl,
-            'alt': ''
-        }).addClass('d-block').addClass('rounded')).append($('<div/>').addClass('carousel-caption d-md-block').append($('<strong/>').append($('<i/>').text(it.t)).append(document.createTextNode(yearStr))).append($('<div/>').text(line2)).append($('<div/>').text(line3))));
+            'alt': altText,
+            'decoding': 'async'
+        };
+        if (i === 0) {
+            carouselImgAttrs.fetchpriority = 'high';
+        } else {
+            carouselImgAttrs.loading = 'lazy';
+            carouselImgAttrs.fetchpriority = 'low';
+        }
+        $('#carousel>.carousel-inner').append($('<div/>').addClass('carousel-item').append($('<img/>').attr(carouselImgAttrs).addClass('d-block').addClass('rounded')).append($('<div/>').addClass('carousel-caption d-md-block').append($('<strong/>').append($('<i/>').text(it.t)).append(document.createTextNode(yearStr))).append($('<div/>').text(line2)).append($('<div/>').text(line3))));
     });
     /* Activate the first item. */
     $('#carousel .carousel-item:first').addClass('active');
