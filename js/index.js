@@ -1241,8 +1241,8 @@ addImages(p);
 
 /* Install portfolio filter controls */
 $('#portfolio-filter .btn').on('click', function() {
-    $('#portfolio-filter').find('.text-primary').removeClass('text-primary');
-    $(this).addClass('text-primary');
+    $('#portfolio-filter').find('.text-primary').removeClass('text-primary').attr('aria-pressed', 'false');
+    $(this).addClass('text-primary').attr('aria-pressed', 'true');
 
     const group = $(this).attr('group') || '';
     addImages(p, group);

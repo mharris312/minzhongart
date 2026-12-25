@@ -27,11 +27,12 @@ html, body {
 }
 
 .carousel .carousel-item>img {
-  height: 60vh;
+  width: auto;
+  height: auto;
   margin: 0 auto;
   display: block;
   line-height: 1;
-  max-height: 90vh;
+  max-height: 60vh;
   max-width: 90vw;
 }
 
