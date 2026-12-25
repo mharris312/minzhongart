@@ -66,17 +66,17 @@
         </a>
       </div>
 
-      <div id="portfolio" class="d-flex mb-3">
-        <h4>Portfolio</h4>
+      <div id="portfolio" class="d-flex flex-wrap align-items-baseline mb-3">
+        <h4 class="mr-3">Portfolio</h4>
 
-        <ul id="portfolio-filter" class="nav ml-3">
-          <div class="btn text-primary" group="">All</div>
-          <div class="btn" group="landscape">Landscape</div>
-          <div class="btn" group="marinescape">Marinescape</div>
-          <div class="btn" group="floral">Floral</div>
-          <div class="btn" group="stilllife">Still Life</div>
-          <div class="btn" group="people">Figures</div>
-        </ul>
+        <div id="portfolio-filter" class="nav flex-wrap" role="group" aria-label="Filter portfolio by category">
+          <button type="button" class="btn text-primary" group="" aria-pressed="true">All</button>
+          <button type="button" class="btn" group="landscape" aria-pressed="false">Landscape</button>
+          <button type="button" class="btn" group="marinescape" aria-pressed="false">Marinescape</button>
+          <button type="button" class="btn" group="floral" aria-pressed="false">Floral</button>
+          <button type="button" class="btn" group="stilllife" aria-pressed="false">Still Life</button>
+          <button type="button" class="btn" group="people" aria-pressed="false">Figures</button>
+        </div>
       </div>
       <div id="portfolio-contents" class="row justify-content-center"></div>
 
